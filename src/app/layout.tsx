@@ -1,12 +1,14 @@
-"use client";
+"use client"; // This directive is important for components that use hooks like useState, useEffect, etc.
 
-import { ThemeProvider, CssBaseline, createTheme } from "@mui/material";
+// If you NEED MUI for specific components and not globally, you can remove these.
+// For a pure Tailwind project, we'll disable global MUI styling.
+// import { ThemeProvider, CssBaseline, createTheme } from "@mui/material";
 
-const theme = createTheme({
-  typography: {
-    fontFamily: "Roboto, sans-serif",
-  },
-});
+// const theme = createTheme({
+//   typography: {
+//     fontFamily: "Roboto, sans-serif",
+//   },
+// });
 
 export default function RootLayout({
   children,
@@ -16,10 +18,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <ThemeProvider theme={theme}>
-          <CssBaseline />
+        {/*
+          If you are migrating AWAY from MUI, you can remove the ThemeProvider and CssBaseline entirely.
+          If you STILL need MUI for certain components, keep them, but be aware of potential styling conflicts.
+          For this exercise, let's assume we are fully migrating to Tailwind for the header.
+        */}
+        {/* <ThemeProvider theme={theme}> */}
+          {/* <CssBaseline /> */}
           {children}
-        </ThemeProvider>
+        {/* </ThemeProvider> */}
       </body>
     </html>
   );
